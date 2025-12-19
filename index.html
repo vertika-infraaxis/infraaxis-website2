@@ -1,416 +1,1700 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InfraAxis — Turning Demand into Delivery</title>
+<!-- INFRAAXIS MINIMAL GOLDEN SINGLE PAGE - UPDATED CONTACT SECTION -->
+<style>
+  :root {
+    --gold: #be9d49;
+    --cream-bg: #fcf7e9;
+    --cream-light: #fdf9f0;
+    --brown: #3b2c0f;
 
-  <!-- SEO -->
-  <meta name="description" content="InfraAxis helps D2C, retail, and Q-commerce brands scale their physical presence faster with real estate scouting, fit-outs, and dark store deployments." />
-  <meta name="keywords" content="InfraAxis, retail expansion partner, dark stores India, fit-outs India, real estate scouting, Q-commerce infrastructure, program management" />
+    /* EDITABLE GRADIENTS PER SECTION (all are very light, minimal) */
+    --hero-bg:
+      radial-gradient(circle at top left, rgba(190,157,73,0.16), transparent 55%),
+      radial-gradient(circle at bottom right, rgba(190,157,73,0.10), transparent 60%),
+      linear-gradient(135deg, var(--cream-light), var(--cream-bg));
+    --brands-bg:
+      linear-gradient(180deg, rgba(190,157,73,0.06), var(--cream-bg));
+    --services-bg:
+      linear-gradient(135deg, rgba(190,157,73,0.05), var(--cream-light));
+    --about-bg:
+      linear-gradient(180deg, rgba(190,157,73,0.04), var(--cream-bg));
+    --cases-bg:
+      linear-gradient(180deg, rgba(190,157,73,0.05), var(--cream-light));
+    --team-bg:
+      linear-gradient(180deg, rgba(190,157,73,0.04), var(--cream-bg));
+    --contact-bg:
+      linear-gradient(135deg, rgba(190,157,73,0.05), var(--cream-light));
+    --footer-bg:
+      linear-gradient(180deg, #5a441d, var(--brown));
+  }
 
-  <!-- OG -->
-  <meta property="og:title" content="InfraAxis — Turning Demand into Delivery" />
-  <meta property="og:description" content="India’s fastest expansion partner for D2C, retail, and Q-commerce brands." />
-  <meta property="og:image" content="https://via.placeholder.com/1200x630/BE9D49/FFFFFF?text=InfraAxis" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://infraaxis.co" />
+  /* BASIC RESET */
+  .ia-page,
+  .ia-page * {
+    box-sizing: border-box;
+  }
 
-  <style>
-    :root {
-      --gold: #be9d49;
-      --cream-bg: #fcf7e9;
-      --cream-light: #fffaf0;
-      --brown: #3b2c0f;
-      --text-dark: #2b2110;
+  .ia-page {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--cream-light);
+    color: var(--brown);
+    scroll-behavior: smooth;
+  }
+
+  .ia-wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .ia-wrap {
+      padding: 0 1.75rem;
     }
+  }
 
-    body {
-      margin: 0;
-      font-family: Inter, system-ui, -apple-system, sans-serif;
-      background: var(--cream-bg);
-      color: var(--brown);
-    }
+  /* NAVBAR */
+  .ia-nav-shell {
+    position: fixed;
+    inset: 0 0 auto 0;
+    display: flex;
+    justify-content: center;
+    z-index: 999;
+    pointer-events: none;
+  }
 
-    /* NAV */
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      padding: 1rem 2rem;
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(190,157,73,0.4);
+  .ia-nav {
+    margin-top: 0.5rem;
+    width: 100%;
+    max-width: 1280px;
+    border-radius: 999px;
+    padding: 0.7rem 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(120deg, rgba(190,157,73,0.22), rgba(252,247,233,0.98));
+    border: 1px solid rgba(190,157,73,0.5);
+    box-shadow: 0 8px 24px rgba(190,157,73,0.38);
+    backdrop-filter: blur(12px);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+    pointer-events: auto;
+  }
+
+  .ia-nav-scrolled {
+    box-shadow: 0 16px 40px rgba(190,157,73,0.45);
+    transform: translateY(0);
+  }
+
+  .ia-logo {
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--gold);
+  }
+
+  .ia-nav-links {
+    display: none;
+    gap: 2rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  @media (min-width: 1024px) {
+    .ia-nav-links {
       display: flex;
+      align-items: center;
+    }
+  }
+
+  .ia-nav-link {
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    color: rgba(59,44,15,0.85);
+    position: relative;
+    transition: color 0.2s ease;
+  }
+
+  .ia-nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.2rem;
+    width: 0;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--gold), rgba(190,157,73,0.2));
+    transition: width 0.2s ease;
+  }
+
+  .ia-nav-link:hover {
+    color: var(--gold);
+  }
+  .ia-nav-link:hover::after {
+    width: 100%;
+  }
+
+  .ia-nav-cta {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .ia-nav-cta {
+      display: block;
+    }
+  }
+
+  .ia-btn-primary {
+    border-radius: 999px;
+    border: none;
+    padding: 0.5rem 1.3rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: radial-gradient(circle at top left, #fff8e2, var(--gold));
+    color: var(--brown);
+    box-shadow: 0 14px 38px rgba(190,157,73,0.5);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+
+  .ia-btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 20px 52px rgba(190,157,73,0.6);
+  }
+
+  /* Mobile nav button */
+  .ia-nav-mobile-btn {
+    border-radius: 999px;
+    border: 1px solid rgba(190,157,73,0.7);
+    padding: 0.35rem 0.7rem;
+    background: rgba(252,247,233,0.96);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  @media (min-width: 1024px) {
+    .ia-nav-mobile-btn { display: none; }
+  }
+  .ia-burger span {
+    display: block;
+    height: 2px;
+    width: 19px;
+    background-color: var(--brown);
+    margin-bottom: 4px;
+  }
+  .ia-burger span:last-child {
+    width: 14px;
+    margin-bottom: 0;
+  }
+
+  .ia-nav-mobile-menu {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    display: none;
+    justify-content: center;
+    padding: 0 1.5rem;
+  }
+  .ia-nav-mobile-menu.open { display: flex; }
+
+  .ia-nav-mobile-inner {
+    width: 100%;
+    max-width: 1280px;
+    border-radius: 16px;
+    padding: 0.9rem 1.1rem 1.1rem;
+    background-color: var(--cream-bg);
+    border: 1px solid rgba(190,157,73,0.45);
+    box-shadow: 0 18px 40px rgba(190,157,73,0.45);
+  }
+
+  .ia-nav-mobile-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .ia-nav-mobile-link {
+    border: none;
+    background: none;
+    padding: 0.25rem 0;
+    text-align: left;
+    cursor: pointer;
+    color: rgba(59,44,15,0.9);
+  }
+  .ia-nav-mobile-link:hover { color: var(--gold); }
+
+  .ia-section {
+    padding: 6rem 0;
+  }
+  @media (min-width: 768px) {
+    .ia-section { padding: 6.5rem 0; }
+  }
+
+  .ia-section-title {
+    font-size: 1.9rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+    color: var(--brown);
+  }
+  .ia-section-sub {
+    font-size: 0.9rem;
+    max-width: 32rem;
+    color: rgba(59,44,15,0.8);
+  }
+  .ia-bar {
+    width: 3.5rem;
+    height: 5px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--gold), rgba(190,157,73,0.15));
+    margin-bottom: 0.8rem;
+  }
+
+  /* HERO */
+  .ia-hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background-image: var(--hero-bg);
+  }
+
+  .ia-hero-grid {
+    display: grid;
+    gap: 3rem;
+    padding-top: 5.2rem;
+  }
+  @media (min-width: 1024px) {
+    .ia-hero-grid {
+      grid-template-columns: minmax(0,1.4fr) minmax(0,1fr);
+      align-items: center;
+    }
+  }
+
+  .ia-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    font-weight: 600;
+    border: 1px solid rgba(190,157,73,0.7);
+    background-color: rgba(190,157,73,0.1);
+    color: rgba(59,44,15,0.9);
+  }
+  .ia-badge-dot {
+    height: 6px;
+    width: 6px;
+    border-radius: 999px;
+    background-color: var(--gold);
+    margin-right: 6px;
+  }
+
+  .ia-hero-title {
+    margin-top: 1rem;
+    font-size: 2.6rem;
+    line-height: 1.1;
+    font-weight: 800;
+  }
+  @media (min-width: 768px) {
+    .ia-hero-title { font-size: 3.1rem; }
+  }
+  @media (min-width: 1024px) {
+    .ia-hero-title { font-size: 3.5rem; }
+  }
+  .ia-hero-title span.block { display: block; }
+  .ia-hero-sub {
+    margin-top: 0.7rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 32rem;
+    color: rgba(59,44,15,0.85);
+  }
+
+  .ia-hero-ctas {
+    margin-top: 1.1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .ia-btn-outline {
+    border-radius: 999px;
+    padding: 0.6rem 1.4rem;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+  }
+  .ia-btn-outline:hover {
+    background: rgba(190,157,73,0.15);
+    box-shadow: 0 10px 28px rgba(190,157,73,0.4);
+  }
+
+  .ia-hero-stats {
+    margin-top: 1.4rem;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem 1.1rem;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(190,157,73,0.1), rgba(190,157,73,0.02));
+    border: 1px solid rgba(190,157,73,0.5);
+    box-shadow: 0 14px 40px rgba(190,157,73,0.4);
+  }
+
+  .ia-stat {
+    padding-right: 0.9rem;
+  }
+  .ia-stat-number {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--brown);
+  }
+  .ia-stat-label {
+    font-size: 0.75rem;
+    color: rgba(59,44,15,0.7);
+  }
+  .ia-stat-divider {
+    display: none;
+    width: 1px;
+    height: 2.2rem;
+    background-color: rgba(190,157,73,0.45);
+  }
+  @media (min-width: 640px) {
+    .ia-stat-divider { display: block; }
+  }
+
+  /* HERO RIGHT CARD – VERY LIGHT, MINIMAL */
+  .ia-hero-right {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .ia-hero-right {
+      display: flex;
+      justify-content: flex-end;
+      position: relative;
+    }
+  }
+
+  .ia-hero-card {
+    position: relative;
+    max-width: 22rem;
+    padding: 1.8rem 2rem;
+    border-radius: 20px;
+    background: linear-gradient(135deg,#fff9eb,#f7e3b9);
+    border: 1px solid rgba(190,157,73,0.8);
+    box-shadow: 0 18px 46px rgba(190,157,73,0.55);
+    overflow: hidden;
+  }
+  .ia-hero-card::before,
+  .ia-hero-card::after {
+    content: "";
+    position: absolute;
+    border-radius: 20px;
+    pointer-events: none;
+  }
+  .ia-hero-card::before {
+    top: -35px;
+    right: -40px;
+    width: 120px;
+    height: 90px;
+    border: 1px solid rgba(190,157,73,0.35);
+    background: radial-gradient(circle at top, rgba(190,157,73,0.3), transparent 60%);
+  }
+  .ia-hero-card::after {
+    bottom: -30px;
+    left: -20px;
+    width: 110px;
+    height: 80px;
+    border: 1px dashed rgba(190,157,73,0.4);
+  }
+
+  .ia-hero-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    background: rgba(190,157,73,0.14);
+    color: var(--brown);
+    margin-bottom: 0.8rem;
+  }
+  .ia-hero-chip-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--gold);
+    margin-right: 6px;
+  }
+  .ia-hero-card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    position: relative;
+    z-index: 1;
+  }
+  .ia-hero-card-sub {
+    font-size: 0.85rem;
+    color: rgba(59,44,15,0.78);
+    margin-bottom: 0.7rem;
+    position: relative;
+    z-index: 1;
+  }
+  .ia-hero-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.8rem;
+    font-size: 0.8rem;
+    color: rgba(59,44,15,0.8);
+    position: relative;
+    z-index: 1;
+  }
+  .ia-hero-list li {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 0.3rem;
+  }
+  .ia-hero-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--gold);
+    margin-top: 4px;
+  }
+  .ia-hero-mini {
+    display: flex;
+    gap: 0.6rem;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    position: relative;
+    z-index: 1;
+  }
+  .ia-hero-pill {
+    border-radius: 999px;
+    padding: 0.4rem 0.6rem;
+    background: rgba(255,255,255,0.85);
+    border: 1px solid rgba(190,157,73,0.55);
+  }
+
+  /* BRANDS */
+  .ia-brands {
+    background-image: var(--brands-bg);
+    border-top: 1px solid rgba(190,157,73,0.2);
+  }
+  .ia-brands-head {
+    text-align: center;
+    max-width: 32rem;
+    margin: 0 auto 2.2rem;
+  }
+  .ia-brands-bar {
+    width: 3.5rem;
+    height: 5px;
+    border-radius: 999px;
+    background: linear-gradient(90deg,var(--gold),rgba(190,157,73,0.2));
+    margin: 0 auto 0.8rem;
+  }
+  .ia-brands-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 0.3rem;
+  }
+  .ia-brands-sub {
+    font-size: 0.9rem;
+    color: rgba(59,44,15,0.8);
+  }
+  .ia-brands-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 0.9rem;
+  }
+  @media (min-width: 640px) {
+    .ia-brands-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .ia-brands-grid { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  }
+  .ia-brand {
+    border-radius: 14px;
+    padding: 0.8rem 1rem;
+    background: #ffffff;
+    border: 1px solid rgba(190,157,73,0.35);
+    box-shadow: 0 10px 26px rgba(190,157,73,0.25);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+    color: rgba(59,44,15,0.9);
+    transform: translateY(0);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .ia-brand:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 18px 40px rgba(190,157,73,0.45);
+  }
+
+  /* SERVICES */
+  .ia-services {
+    background-image: var(--services-bg);
+    border-top: 1px solid rgba(190,157,73,0.15);
+  }
+  .ia-services-head {
+    max-width: 32rem;
+    margin-bottom: 2.3rem;
+  }
+  .ia-services-grid {
+    display: grid;
+    gap: 1.4rem;
+  }
+  @media (min-width: 768px) {
+    .ia-services-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  }
+  .ia-service-card {
+    position: relative;
+    border-radius: 18px;
+    padding: 1.6rem 1.5rem;
+    background: #fffdf7;
+    border: 1px solid rgba(190,157,73,0.35);
+    box-shadow: 0 10px 28px rgba(190,157,73,0.25);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  }
+  .ia-service-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 22px 52px rgba(190,157,73,0.45);
+    background: linear-gradient(135deg,#fffaf0,#f6e1b4);
+  }
+  .ia-service-id {
+    position: absolute;
+    top: 0.9rem;
+    right: 1.1rem;
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: rgba(190,157,73,0.35);
+    pointer-events: none;
+  }
+  .ia-service-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .ia-service-desc {
+    font-size: 0.85rem;
+    color: rgba(59,44,15,0.82);
+  }
+  .ia-service-foot {
+    margin-top: 0.9rem;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--gold);
+  }
+  .ia-service-arrow {
+    opacity: 0;
+    transform: translateX(8px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .ia-service-card:hover .ia-service-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* ABOUT */
+  .ia-about {
+    background-image: var(--about-bg);
+    border-top: 1px solid rgba(190,157,73,0.18);
+  }
+  .ia-about-grid {
+    display: grid;
+    gap: 2.4rem;
+  }
+  @media (min-width: 1024px) {
+    .ia-about-grid { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); }
+  }
+  .ia-tag {
+    display: inline-flex;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    background: var(--gold);
+    color: var(--brown);
+    margin-bottom: 0.8rem;
+  }
+  .ia-about-title {
+    font-size: 1.9rem;
+    font-weight: 800;
+    margin-bottom: 0.7rem;
+  }
+  .ia-about-text {
+    font-size: 0.9rem;
+    color: rgba(59,44,15,0.85);
+    line-height: 1.6;
+  }
+  .ia-about-text + .ia-about-text { margin-top: 0.6rem; }
+
+  .ia-about-list {
+    margin-top: 1rem;
+    list-style: none;
+    padding: 0;
+  }
+  .ia-about-item {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+  }
+  .ia-bullet-ring {
+    margin-top: 3px;
+    width: 17px;
+    height: 17px;
+    border-radius: 999px;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ia-bullet-inner {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: var(--brown);
+  }
+
+  .ia-about-card-wrap { position: relative; }
+  .ia-about-card {
+    border-radius: 20px;
+    padding: 1.8rem 2.1rem;
+    background: linear-gradient(135deg,#715325,#3b2c0f);
+    border: 1px solid rgba(190,157,73,0.7);
+    box-shadow: 0 22px 60px rgba(59,44,15,0.85);
+    color: #fdf9f0;
+  }
+  .ia-about-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid rgba(253,249,240,0.2);
+    font-size: 0.82rem;
+  }
+  .ia-about-row:last-child { border-bottom: none; }
+  .ia-about-label { color: rgba(253,249,240,0.85); }
+  .ia-about-value {
+    font-weight: 800;
+    font-size: 1.3rem;
+  }
+
+  /* CASE STUDIES */
+  .ia-cases {
+    background-image: var(--cases-bg);
+    border-top: 1px solid rgba(190,157,73,0.2);
+  }
+  .ia-cases-head {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2.4rem;
+  }
+  @media (min-width: 1024px) {
+    .ia-cases-head {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+  }
+  .ia-cases-link {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gold);
+  }
+  .ia-cases-grid {
+    display: grid;
+    gap: 1.4rem;
+  }
+  @media (min-width: 768px) {
+    .ia-cases-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  }
+  .ia-case {
+    border-radius: 18px;
+    padding: 1.4rem 1.3rem;
+    background: #ffffff;
+    border: 1px solid rgba(190,157,73,0.4);
+    box-shadow: 0 12px 32px rgba(190,157,73,0.35);
+    font-size: 0.84rem;
+  }
+  .ia-case-tag {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+  .ia-case-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .ia-case-lead {
+    font-size: 0.78rem;
+    color: rgba(59,44,15,0.7);
+    margin-bottom: 0.5rem;
+  }
+  .ia-case-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    margin-bottom: 0.35rem;
+  }
+  .ia-case-row span:first-child { color: rgba(59,44,15,0.7); }
+  .ia-case-foot {
+    margin-top: 0.4rem;
+    font-size: 0.76rem;
+    color: rgba(59,44,15,0.7);
+  }
+
+  /* TEAM */
+  .ia-team {
+    background-image: var(--team-bg);
+    border-top: 1px solid rgba(190,157,73,0.18);
+  }
+  .ia-team-head {
+    text-align: center;
+    max-width: 32rem;
+    margin: 0 auto 2.2rem;
+  }
+  .ia-team-title {
+    font-size: 1.9rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+  }
+  .ia-team-sub {
+    font-size: 0.9rem;
+    color: rgba(59,44,15,0.78);
+  }
+  .ia-team-grid {
+    display: grid;
+    gap: 1.4rem;
+  }
+  @media (min-width: 768px) {
+    .ia-team-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  }
+  .ia-member {
+    position: relative;
+    border-radius: 18px;
+    padding: 1.5rem 1.4rem;
+    background: #ffffff;
+    border: 1px solid rgba(190,157,73,0.3);
+    box-shadow: 0 10px 30px rgba(190,157,73,0.3);
+    font-size: 0.84rem;
+  }
+  .ia-member-glow {
+    position: absolute;
+    top: -22px;
+    right: -18px;
+    width: 64px;
+    height: 64px;
+    border-radius: 999px;
+    background: rgba(190,157,73,0.35);
+    filter: blur(22px);
+    pointer-events: none;
+  }
+  .ia-member-badge {
+    display: inline-flex;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    background: rgba(190,157,73,0.16);
+    color: var(--brown);
+    margin-bottom: 0.6rem;
+  }
+  .ia-member-name {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+  .ia-member-role {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .ia-member-text {
+    font-size: 0.85rem;
+    color: rgba(59,44,15,0.85);
+  }
+  .ia-member-divider {
+    margin-top: 0.6rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(190,157,73,0.35);
+  }
+  .ia-member-key {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+    font-weight: 600;
+    color: rgba(59,44,15,0.7);
+    margin-bottom: 0.45rem;
+  }
+  .ia-member-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .ia-member-tag {
+    border-radius: 999px;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.7rem;
+    background: rgba(190,157,73,0.2);
+    color: var(--brown);
+  }
+
+  /* CONTACT – UPDATED */
+  .ia-contact {
+    background-image: var(--contact-bg);
+    border-top: 1px solid rgba(190,157,73,0.15);
+  }
+  .ia-contact-grid {
+    display: grid;
+    gap: 2.4rem;
+  }
+  @media (min-width: 1024px) {
+    .ia-contact-grid { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); }
+  }
+
+  .ia-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgba(59,44,15,0.9);
+    margin-bottom: 0.25rem;
+  }
+  .ia-helper {
+    font-size: 0.75rem;
+    color: rgba(59,44,15,0.6);
+    margin-bottom: 0.25rem;
+  }
+
+  .ia-input,
+  .ia-textarea {
+    width: 100%;
+    border-radius: 9px;
+    border: 1px solid rgba(190,157,73,0.6);
+    padding: 0.6rem 0.75rem;
+    font-size: 0.85rem;
+    background: #ffffff;
+    color: var(--brown);
+    outline: none;
+  }
+  .ia-input:focus,
+  .ia-textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 1px rgba(190,157,73,0.25);
+  }
+  .ia-textarea {
+    resize: none;
+    min-height: 120px;
+  }
+
+  .ia-form-note {
+    margin-top: 0.5rem;
+    font-size: 0.78rem;
+    color: rgba(59,44,15,0.75);
+  }
+
+  /* Contact info card (right side) */
+  .ia-contact-card {
+    border-radius: 18px;
+    padding: 1.8rem 1.6rem;
+    background: rgba(190,157,73,0.06);
+    border: 1px solid rgba(190,157,73,0.35);
+    box-shadow: 0 14px 38px rgba(190,157,73,0.25);
+  }
+  @media (min-width: 768px) {
+    .ia-contact-card { padding: 2rem 1.9rem; }
+  }
+
+  .ia-contact-pill {
+    display: inline-flex;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    font-weight: 600;
+    background: rgba(190,157,73,0.18);
+    color: var(--brown);
+    margin-bottom: 0.7rem;
+  }
+
+  .ia-contact-card-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .ia-contact-card-sub {
+    font-size: 0.82rem;
+    color: rgba(59,44,15,0.78);
+    margin-bottom: 1.1rem;
+  }
+
+  .ia-contact-info-block {
+    margin-bottom: 1rem;
+  }
+  .ia-contact-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: rgba(59,44,15,0.7);
+    margin-bottom: 0.25rem;
+  }
+  .ia-contact-main {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 0.05rem;
+  }
+  .ia-contact-detail {
+    font-size: 0.78rem;
+    color: rgba(59,44,15,0.7);
+  }
+
+  .ia-contact-divider-line {
+    height: 1px;
+    background-color: rgba(190,157,73,0.3);
+    margin: 0.75rem 0 0.9rem;
+  }
+
+  /* FOOTER – DARK BUT SPACED, STILL MINIMAL */
+  .ia-footer {
+    background-image: var(--footer-bg);
+    color: #ffffff;
+    margin-top: 2rem;
+  }
+  .ia-footer-border {
+    border-top: 4px solid var(--gold);
+  }
+
+  /* Horizontal padding added so footer content doesn’t touch edges */
+  .ia-footer-inner {
+    padding: 2.4rem 1.5rem 67px;
+  }
+
+  .ia-footer-grid {
+    display: grid;
+    gap: 1.8rem;
+  }
+  @media (min-width: 768px) {
+    .ia-footer-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  }
+  .ia-footer-brand {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+  .ia-footer-text {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.75);
+  }
+  .ia-footer-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+  .ia-footer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.75);
+  }
+  .ia-footer-list li { margin-bottom: 0.22rem; }
+  .ia-footer-link {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .ia-footer-link:hover { color: var(--gold); }
+
+  .ia-footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.15);
+    margin-top: 2rem;
+    padding-top: 0.9rem;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.75);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  @media (min-width: 768px) {
+    .ia-footer-bottom {
+      flex-direction: row;
       justify-content: space-between;
       align-items: center;
-      z-index: 999;
     }
-    .logo {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: var(--gold);
-      letter-spacing: 0.03em;
-    }
-    nav a {
-      margin-left: 1.5rem;
-      color: var(--brown);
-      font-weight: 500;
-      text-decoration: none;
-      transition: 0.2s;
-    }
-    nav a:hover {
-      color: var(--gold);
-    }
+  }
 
-    /* LAYOUT UTILS */
-    section {
-      padding: 6rem 2rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    h2 {
-      font-size: 2rem;
-      font-weight: 800;
-      margin-bottom: 0.5rem;
-    }
-    .bar {
-      width: 3rem;
-      height: 4px;
-      border-radius: 6px;
-      background: var(--gold);
-      margin-bottom: 1rem;
-    }
+  /* GENERIC LINKS */
+  .ia-page a { text-decoration: none; }
+</style>
 
-    /* HERO */
-    .hero {
-      padding-top: 8rem;
-      display: grid;
-      gap: 2rem;
-    }
-    @media (min-width: 900px) {
-      .hero {
-        grid-template-columns: 1.2fr 1fr;
-        align-items: center;
-      }
-    }
-    .hero h1 {
-      font-size: 3rem;
-      font-weight: 800;
-      line-height: 1.15;
-    }
-    .hero p {
-      font-size: 1.1rem;
-      max-width: 480px;
-    }
-    .btn-primary {
-      display: inline-block;
-      padding: 0.8rem 1.4rem;
-      border-radius: 999px;
-      background: var(--gold);
-      color: var(--cream-bg);
-      font-weight: 600;
-      border: none;
-      margin-top: 1rem;
-      cursor: pointer;
-    }
-    .hero-img {
-      width: 100%;
-      height: 380px;
-      border-radius: 18px;
-      background: url('https://via.placeholder.com/600x400/F5E9CA/3B2C0F?text=Expansion+Map') center/cover no-repeat;
-      box-shadow: 0 20px 40px rgba(190,157,73,0.25);
-    }
-
-    /* BRANDS */
-    .brands-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 1rem;
-      margin-top: 2rem;
-    }
-    .brand {
-      background: white;
-      border: 1px solid rgba(190,157,73,0.35);
-      padding: 1rem;
-      border-radius: 12px;
-      text-align: center;
-      font-weight: 600;
-    }
-
-    /* SERVICES */
-    .services-grid {
-      display: grid;
-      gap: 1.4rem;
-    }
-    @media (min-width: 900px) {
-      .services-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-    .service {
-      background: white;
-      padding: 1.6rem;
-      border-radius: 16px;
-      border: 1px solid rgba(190,157,73,0.35);
-      box-shadow: 0 8px 20px rgba(190,157,73,0.25);
-    }
-    .service h3 {
-      margin-bottom: 0.4rem;
-      font-weight: 700;
-    }
-
-    /* ABOUT IMAGE */
-    .about-img {
-      width: 100%;
-      height: 300px;
-      border-radius: 16px;
-      background: url('https://via.placeholder.com/600x350/DDD1B0/3B2C0F?text=InfraAxis+Projects') center/cover no-repeat;
-      box-shadow: 0 20px 40px rgba(190,157,73,0.25);
-      margin-top: 1.5rem;
-    }
-
-    /* CASE STUDIES */
-    .cases-grid {
-      display: grid;
-      gap: 1.4rem;
-    }
-    @media (min-width: 900px) {
-      .cases-grid {
-        grid-template-columns: repeat(3,1fr);
-      }
-    }
-    .case {
-      background: white;
-      padding: 1.6rem;
-      border-radius: 16px;
-      border: 1px solid rgba(190,157,73,0.35);
-      box-shadow: 0 8px 24px rgba(190,157,73,0.25);
-    }
-
-    /* TEAM */
-    .team-grid {
-      display: grid;
-      gap: 1.6rem;
-    }
-    @media (min-width: 900px) {
-      .team-grid {
-        grid-template-columns: repeat(3,1fr);
-      }
-    }
-    .member {
-      background: white;
-      padding: 1.6rem;
-      border-radius: 16px;
-      border: 1px solid rgba(190,157,73,0.35);
-      box-shadow: 0 8px 25px rgba(190,157,73,0.25);
-    }
-    .member-img {
-      width: 100%;
-      height: 220px;
-      background: url('https://via.placeholder.com/350x250/CBBB88/3B2C0F?text=Team+Member') center/cover no-repeat;
-      border-radius: 14px;
-      margin-bottom: 1rem;
-    }
-
-    /* CONTACT */
-    .contact-card {
-      background: white;
-      padding: 2rem;
-      border-radius: 18px;
-      border: 1px solid rgba(190,157,73,0.4);
-      box-shadow: 0 14px 40px rgba(190,157,73,0.3);
-      max-width: 450px;
-    }
-    .contact-line {
-      margin: 0.5rem 0 1rem;
-      height: 1px;
-      background: rgba(190,157,73,0.3);
-    }
-
-    /* FOOTER */
-    footer {
-      background: var(--brown);
-      color: white;
-      padding: 1.8rem;
-      text-align: center;
-      margin-top: 2rem;
-      border-top: 3px solid var(--gold);
-    }
-  </style>
-</head>
-
-<body>
-
+<div class="ia-page" id="ia-root">
   <!-- NAV -->
-  <header>
-    <div class="logo">InfraAxis</div>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#services">Services</a>
-      <a href="#about">About</a>
-      <a href="#cases">Case Studies</a>
-      <a href="#team">Team</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-
-  <!-- HERO -->
-  <section id="home" class="hero">
-    <div>
-      <h1>
-        Turning Demand<br />
-        Into Delivery —
-        <span style="color:var(--gold)">Faster. Smarter. Everywhere.</span>
-      </h1>
-      <p>
-        InfraAxis helps top D2C, retail, and Q-commerce brands scale their physical presence with speed,
-        quality, and precision.
-      </p>
-      <button class="btn-primary">Let’s Build Together</button>
+  <div class="ia-nav-shell">
+    <div class="ia-nav" id="ia-nav">
+      <button class="ia-logo" data-scroll="#home">InfraAxis</button>
+      <nav class="ia-nav-links">
+        <button class="ia-nav-link" data-scroll="#home">Home</button>
+        <button class="ia-nav-link" data-scroll="#services">Services</button>
+        <button class="ia-nav-link" data-scroll="#about">About</button>
+        <button class="ia-nav-link" data-scroll="#case-studies">Case Studies</button>
+        <button class="ia-nav-link" data-scroll="#team">Team</button>
+        <button class="ia-nav-link" data-scroll="#contact">Contact</button>
+      </nav>
+      <div class="ia-nav-cta">
+        <button class="ia-btn-primary" data-scroll="#contact">Let’s Talk</button>
+      </div>
+      <button class="ia-nav-mobile-btn" id="ia-nav-mobile-btn">
+        <div class="ia-burger">
+          <span></span><span></span><span></span>
+        </div>
+      </button>
     </div>
 
-    <div class="hero-img"></div>
+    <div class="ia-nav-mobile-menu" id="ia-nav-mobile-menu">
+      <div class="ia-nav-mobile-inner">
+        <div class="ia-nav-mobile-links">
+          <button class="ia-nav-mobile-link" data-scroll="#home">Home</button>
+          <button class="ia-nav-mobile-link" data-scroll="#services">Services</button>
+          <button class="ia-nav-mobile-link" data-scroll="#about">About</button>
+          <button class="ia-nav-mobile-link" data-scroll="#case-studies">Case Studies</button>
+          <button class="ia-nav-mobile-link" data-scroll="#team">Team</button>
+          <button class="ia-nav-mobile-link" data-scroll="#contact">Contact</button>
+        </div>
+        <div style="margin-top:0.7rem;">
+          <button class="ia-btn-primary" data-scroll="#contact" style="width:100%;">Let’s Talk</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section id="home" class="ia-section ia-hero">
+    <div class="ia-wrap">
+      <div class="ia-hero-grid">
+        <div>
+          <div class="ia-badge">
+            <span class="ia-badge-dot"></span>India’s Infrastructure Revolution
+          </div>
+          <h1 class="ia-hero-title">
+            <span style="color:var(--brown);">Build Bold.</span>
+            <span class="block" style="color:var(--gold);">Expand Everywhere.</span>
+          </h1>
+          <p class="ia-hero-sub">
+            From hyper-local dark stores to nationwide retail networks. We handle every brick,
+            every permit, every operation. Your brand. Your way. Faster.
+          </p>
+          <div class="ia-hero-ctas">
+            <button class="ia-btn-primary" data-scroll="#contact">Start Building Now</button>
+            <button class="ia-btn-outline" data-scroll="#case-studies">See Our Work</button>
+          </div>
+          <div class="ia-hero-stats">
+            <div class="ia-stat">
+              <div class="ia-stat-number">150+</div>
+              <div class="ia-stat-label">Projects Delivered</div>
+            </div>
+            <div class="ia-stat-divider"></div>
+            <div class="ia-stat">
+              <div class="ia-stat-number">25+</div>
+              <div class="ia-stat-label">Cities Pan-India</div>
+            </div>
+            <div class="ia-stat-divider"></div>
+            <div class="ia-stat">
+              <div class="ia-stat-number">99%</div>
+              <div class="ia-stat-label">On-Time Delivery</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ia-hero-right">
+          <div class="ia-hero-card">
+            <div class="ia-hero-chip">
+              <span class="ia-hero-chip-dot"></span>Rollouts in Motion
+            </div>
+            <h3 class="ia-hero-card-title">Your next city is already on the board.</h3>
+            <p class="ia-hero-card-sub">
+              We turn expansion decks into signed sites, finished fit-outs, and stores that open on time.
+            </p>
+            <ul class="ia-hero-list">
+              <li><span class="ia-hero-dot"></span><span>One team for scouting, build, and operations.</span></li>
+              <li><span class="ia-hero-dot"></span><span>Standard playbooks across 25+ Indian cities.</span></li>
+              <li><span class="ia-hero-dot"></span><span>Weekly progress dashboards. No guesswork.</span></li>
+            </ul>
+            <div class="ia-hero-mini">
+              <div class="ia-hero-pill">150+ projects</div>
+              <div class="ia-hero-pill">Dark stores & retail</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- BRANDS -->
-  <section id="brands">
-    <div class="bar"></div>
-    <h2>Trusted by India’s Fastest Brands</h2>
-
-    <div class="brands-grid">
-      <div class="brand">Purplle</div>
-      <div class="brand">Flipkart</div>
-      <div class="brand">Amazon</div>
-      <div class="brand">Swiggy</div>
-      <div class="brand">Dominos</div>
-      <div class="brand">Blitz</div>
-      <div class="brand">4AM Fresh</div>
-      <div class="brand">Kuik</div>
-      <div class="brand">Edgistify</div>
-      <div class="brand">Baskin Robbins</div>
+  <section class="ia-section ia-brands" id="brands">
+    <div class="ia-wrap">
+      <div class="ia-brands-head">
+        <div class="ia-brands-bar"></div>
+        <h2 class="ia-brands-title">Trusted by India’s Best Brands</h2>
+        <p class="ia-brands-sub">
+          From D2C to Q-Commerce, Retail to F&B — we’ve built something meaningful with each of them.
+        </p>
+      </div>
+      <div class="ia-brands-grid">
+        <div class="ia-brand">Purplle</div>
+        <div class="ia-brand">Flipkart</div>
+        <div class="ia-brand">Amazon</div>
+        <div class="ia-brand">Swiggy</div>
+        <div class="ia-brand">Dominos</div>
+        <div class="ia-brand">Dunzo</div>
+        <div class="ia-brand">Increff</div>
+        <div class="ia-brand">Baskin Robbins</div>
+        <div class="ia-brand">Kuik</div>
+        <div class="ia-brand">Edgistify</div>
+        <div class="ia-brand">4AM Fresh</div>
+        <div class="ia-brand">Blitz</div>
+        <div class="ia-brand">Poppeyes</div>
+        <div class="ia-brand">Rapido</div>
+        <div class="ia-brand">Zepto</div>
+      </div>
     </div>
   </section>
 
   <!-- SERVICES -->
-  <section id="services">
-    <div class="bar"></div>
-    <h2>What InfraAxis Delivers</h2>
-
-    <div class="services-grid">
-      <div class="service">
-        <h3>Real Estate Scouting</h3>
-        <p>Prime location discovery using data-led catchment intelligence.</p>
+  <section id="services" class="ia-section ia-services">
+    <div class="ia-wrap">
+      <div class="ia-services-head">
+        <div class="ia-bar"></div>
+        <h2 class="ia-section-title">What We Build</h2>
+        <p class="ia-section-sub">
+          Everything your expansion needs. One partner. No compromises.
+        </p>
       </div>
-      <div class="service">
-        <h3>Design & Fit-Outs</h3>
-        <p>From drawings to store launch — exactly as per your brand identity.</p>
-      </div>
-      <div class="service">
-        <h3>Operations Management</h3>
-        <p>Store upkeep, compliance, vendors, manpower — fully handled.</p>
-      </div>
-      <div class="service">
-        <h3>Program Management</h3>
-        <p>Multi-city rollouts with consistent quality and timelines.</p>
-      </div>
-      <div class="service">
-        <h3>Dark Store Deployment</h3>
-        <p>Deploy high-throughput dark stores in days, not weeks.</p>
-      </div>
-      <div class="service">
-        <h3>Warehouse-as-a-Service</h3>
-        <p>Ready-to-use compliant warehouses across major cities.</p>
+      <div class="ia-services-grid">
+        <div class="ia-service-card">
+          <div class="ia-service-id">01</div>
+          <h3 class="ia-service-title">Real Estate Scouting</h3>
+          <p class="ia-service-desc">
+            Data-backed location intelligence. Prime spots, right catchment, real-time comparables.
+          </p>
+          <div class="ia-service-foot">
+            <span>Explore</span><span class="ia-service-arrow">→</span>
+          </div>
+        </div>
+        <div class="ia-service-card">
+          <div class="ia-service-id">02</div>
+          <h3 class="ia-service-title">Design & Fit-Outs</h3>
+          <p class="ia-service-desc">
+            Brand-perfect stores, dark stores, and warehouses — delivered as drawings, then as keys.
+          </p>
+          <div class="ia-service-foot">
+            <span>Explore</span><span class="ia-service-arrow">→</span>
+          </div>
+        </div>
+        <div class="ia-service-card">
+          <div class="ia-service-id">03</div>
+          <h3 class="ia-service-title">Operations Management</h3>
+          <p class="ia-service-desc">
+            Day-one operations, vendor control, compliance, staffing. You get a ready floor, not a to-do list.
+          </p>
+          <div class="ia-service-foot">
+            <span>Explore</span><span class="ia-service-arrow">→</span>
+          </div>
+        </div>
+        <div class="ia-service-card">
+          <div class="ia-service-id">04</div>
+          <h3 class="ia-service-title">Compliance & Licensing</h3>
+          <p class="ia-service-desc">
+            All permits, licenses, and paperwork managed. Zero guesswork with local regulations.
+          </p>
+          <div class="ia-service-foot">
+            <span>Explore</span><span class="ia-service-arrow">→</span>
+          </div>
+        </div>
+        <div class="ia-service-card">
+          <div class="ia-service-id">05</div>
+          <h3 class="ia-service-title">Program Management</h3>
+          <p class="ia-service-desc">
+            Multi-city rollouts with one playbook. Same drawings, same SOPs, same outcomes everywhere.
+          </p>
+          <div class="ia-service-foot">
+            <span>Explore</span><span class="ia-service-arrow">→</span>
+          </div>
+        </div>
+        <div class="ia-service-card">
+          <div class="ia-service-id">06</div>
+          <h3 class="ia-service-title">Deploy in Days</h3>
+          <p class="ia-service-desc">
+            Dark stores in weeks. Retail in months, not years. Timelines you can plan campaigns on.
+          </p>
+          <div class="ia-service-foot">
+            <span>Explore</span><span class="ia-service-arrow">→</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ABOUT -->
-  <section id="about">
-    <div class="bar"></div>
-    <h2>Simplifying Expansion. Powering Growth.</h2>
-
-    <p>
-      InfraAxis is your speed partner — enabling India’s top consumer brands to move from ambition to availability.
-      We manage everything end-to-end: scouting, fit-outs, compliance, and operations.
-    </p>
-
-    <div class="about-img"></div>
+  <section id="about" class="ia-section ia-about">
+    <div class="ia-wrap">
+      <div class="ia-about-grid">
+        <div>
+          <div class="ia-tag">Our Story</div>
+          <h2 class="ia-about-title">
+            <span style="color:var(--brown);">Built to Scale.</span>
+            <span style="color:var(--gold);"> For Real.</span>
+          </h2>
+          <p class="ia-about-text">
+            We saw India’s fastest brands win online, then struggle offline. Months to find stores.
+            Projects slipping. Teams drowning in logistics instead of growing the brand.
+          </p>
+          <p class="ia-about-text">
+            So we built InfraAxis. One partner who handles everything — real estate, construction,
+            operations, compliance. No scattered vendors. No loose ends. Just execution that keeps
+            up with your ambition.
+          </p>
+          <ul class="ia-about-list">
+            <li class="ia-about-item">
+              <div class="ia-bullet-ring"><div class="ia-bullet-inner"></div></div>
+              <span>150+ projects delivered. Zero compromises.</span>
+            </li>
+            <li class="ia-about-item">
+              <div class="ia-bullet-ring"><div class="ia-bullet-inner"></div></div>
+              <span>Presence in 25+ cities. Same standards everywhere.</span>
+            </li>
+            <li class="ia-about-item">
+              <div class="ia-bullet-ring"><div class="ia-bullet-inner"></div></div>
+              <span>Industry veterans + modern tracking. No blind spots.</span>
+            </li>
+            <li class="ia-about-item">
+              <div class="ia-bullet-ring"><div class="ia-bullet-inner"></div></div>
+              <span>Your growth is our growth. We operate like it.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="ia-about-card-wrap">
+          <div class="ia-about-card">
+            <div class="ia-about-row">
+              <span class="ia-about-label">Industry Partners</span>
+              <span class="ia-about-value">50+</span>
+            </div>
+            <div class="ia-about-row">
+              <span class="ia-about-label">Spaces Transformed</span>
+              <span class="ia-about-value">1000+</span>
+            </div>
+            <div class="ia-about-row">
+              <span class="ia-about-label">Infrastructure Built</span>
+              <span class="ia-about-value">₹500Cr+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- CASE STUDIES -->
-  <section id="cases">
-    <div class="bar"></div>
-    <h2>Case Studies</h2>
-
-    <div class="cases-grid">
-      <div class="case">
-        <h3>4AM Fresh – 18 Dark Stores</h3>
-        <p>Delivered 18 dark stores across 3 cities in 39 days.</p>
+  <section id="case-studies" class="ia-section ia-cases">
+    <div class="ia-wrap">
+      <div class="ia-cases-head">
+        <div>
+          <div class="ia-bar"></div>
+          <h2 class="ia-section-title">Proven Execution. Real Results.</h2>
+          <p class="ia-section-sub">
+            A snapshot of how we take brands from “we should open there” to “we’re live and operating”.
+          </p>
+        </div>
+        <a href="#contact" class="ia-cases-link">Talk to us about your rollout →</a>
       </div>
-      <div class="case">
-        <h3>Baskin Robbins Retail</h3>
-        <p>62+ consistent fit-outs across India for unified brand experience.</p>
-      </div>
-      <div class="case">
-        <h3>Blitz 20-Min Delivery</h3>
-        <p>Optimised layouts and deployment of high-speed dark stores.</p>
+      <div class="ia-cases-grid">
+        <article class="ia-case">
+          <div class="ia-case-tag">Q-Commerce</div>
+          <h3 class="ia-case-title">4AM Fresh – Dark Stores in 3 Cities</h3>
+          <p class="ia-case-lead">
+            18 locations across 3 cities with a 45-day window to go live.
+          </p>
+          <div class="ia-case-row"><span>Scope</span><span>Scouting, fit-outs, ops setup</span></div>
+          <div class="ia-case-row"><span>Timeline</span><span>45 days planned</span></div>
+          <div class="ia-case-row"><span>Outcome</span><span>All live in 39 days</span></div>
+          <p class="ia-case-foot">
+            Stores opened with ready teams and operating processes from day one.
+          </p>
+        </article>
+        <article class="ia-case">
+          <div class="ia-case-tag">Retail</div>
+          <h3 class="ia-case-title">Baskin Robbins – Consistent Retail Format</h3>
+          <p class="ia-case-lead">
+            Needed the same in-store experience across new and existing outlets.
+          </p>
+          <div class="ia-case-row"><span>Scope</span><span>Fit-outs, format, vendor control</span></div>
+          <div class="ia-case-row"><span>Scale</span><span>62+ outlets</span></div>
+          <div class="ia-case-row"><span>Outcome</span><span>Single standard, fast replication</span></div>
+          <p class="ia-case-foot">
+            One design language, multiple cities. No “depends on the local vendor” surprises.
+          </p>
+        </article>
+        <article class="ia-case">
+          <div class="ia-case-tag">Dark Stores</div>
+          <h3 class="ia-case-title">Blitz – 20-Minute Delivery Network</h3>
+          <p class="ia-case-lead">
+            High-throughput dark stores needing fast deployment and clear flows.
+          </p>
+          <div class="ia-case-row"><span>Scope</span><span>Layout, racking, process flow</span></div>
+          <div class="ia-case-row"><span>Scale</span><span>11 stores</span></div>
+          <div class="ia-case-row"><span>Outcome</span><span>All delivered in 28 days</span></div>
+          <p class="ia-case-foot">
+            Optimised picking paths cut seconds off every order and stabilised SLAs.
+          </p>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- TEAM -->
-  <section id="team">
-    <div class="bar"></div>
-    <h2>Meet the Architects</h2>
-
-    <div class="team-grid">
-      <div class="member">
-        <div class="member-img"></div>
-        <h3>Sarvesh Arora</h3>
-        <p>Founder — Expansion strategy + rollout execution expert.</p>
+  <section id="team" class="ia-section ia-team">
+    <div class="ia-wrap">
+      <div class="ia-team-head">
+        <h2 class="ia-team-title">Meet the Architects</h2>
+        <p class="ia-team-sub">
+          Industry veterans who’ve built 1000+ spaces. Now building yours.
+        </p>
       </div>
-      <div class="member">
-        <div class="member-img"></div>
-        <h3>Vertika Shukla</h3>
-        <p>Co-Founder — Operations, vendor control, and quality excellence.</p>
-      </div>
-      <div class="member">
-        <div class="member-img"></div>
-        <h3>Govind Yadav</h3>
-        <p>Co-Founder — Dark store deployment expert across 20+ cities.</p>
+      <div class="ia-team-grid">
+        <article class="ia-member">
+          <div class="ia-member-glow"></div>
+          <div class="ia-member-badge">15+ Years Experience</div>
+          <h3 class="ia-member-name">Sarvesh Arora</h3>
+          <p class="ia-member-role">Founder</p>
+          <p class="ia-member-text">
+            Started by securing locations for large retailers, grew into running full-stack rollouts
+            across India. Knows what it takes to open doors on the exact day the brand promises.
+          </p>
+          <div class="ia-member-divider">
+            <div class="ia-member-key">Key Expertise</div>
+            <div class="ia-member-tags">
+              <span class="ia-member-tag">Expansion Strategy</span>
+              <span class="ia-member-tag">Infrastructure</span>
+              <span class="ia-member-tag">Program Management</span>
+            </div>
+          </div>
+        </article>
+        <article class="ia-member">
+          <div class="ia-member-glow"></div>
+          <div class="ia-member-badge">12+ Years Experience</div>
+          <h3 class="ia-member-name">Vertika Shukla</h3>
+          <p class="ia-member-role">Co-Founder</p>
+          <p class="ia-member-text">
+            Keeps projects clean and predictable — drawings aligned, vendors in line, timelines
+            tracked. The person brands call when they want their network to feel “set and steady”.
+          </p>
+          <div class="ia-member-divider">
+            <div class="ia-member-key">Key Expertise</div>
+            <div class="ia-member-tags">
+              <span class="ia-member-tag">Operations</span>
+              <span class="ia-member-tag">Process Design</span>
+              <span class="ia-member-tag">Vendor Management</span>
+            </div>
+          </div>
+        </article>
+        <article class="ia-member">
+          <div class="ia-member-glow"></div>
+          <div class="ia-member-badge">10+ Years Experience</div>
+          <h3 class="ia-member-name">Govind Yadav</h3>
+          <p class="ia-member-role">Co-Founder</p>
+          <p class="ia-member-text">
+            Lived the early Q-commerce rush, deploying dark stores across 20+ cities. Obsessed with
+            delivery time, store readiness, and how every square foot works under pressure.
+          </p>
+          <div class="ia-member-divider">
+            <div class="ia-member-key">Key Expertise</div>
+            <div class="ia-member-tags">
+              <span class="ia-member-tag">Dark Stores</span>
+              <span class="ia-member-tag">Q-Commerce</span>
+              <span class="ia-member-tag">Deployment</span>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="bar"></div>
-    <h2>Contact Us</h2>
+  <!-- CONTACT – NEW DESIGN -->
+  <section id="contact" class="ia-section ia-contact">
+    <div class="ia-wrap">
+      <div class="ia-contact-grid">
+        <!-- LEFT: FORM -->
+        <div>
+          <div class="ia-bar"></div>
+          <h2 class="ia-section-title">Partner with InfraAxis</h2>
+          <p class="ia-section-sub" style="margin-bottom:24px;">
+            Tell us where you want to grow. We’ll map the sites, timelines, and rollouts to get you there.
+          </p>
 
-    <div class="contact-card">
-      <h3>Let’s Talk Growth</h3>
-      <p>Reach out to us directly:</p>
+          <form method="POST" action="/contact/submit">
+            <div style="margin-bottom:16px;">
+              <label class="ia-label" for="ia-name">Full Name</label>
+              <input
+                id="ia-name"
+                class="ia-input"
+                type="text"
+                name="name"
+                placeholder="Your name"
+                required
+              />
+            </div>
 
-      <div class="contact-line"></div>
+            <div style="margin-bottom:16px;">
+              <label class="ia-label" for="ia-email">Work Email</label>
+              <input
+                id="ia-email"
+                class="ia-input"
+                type="email"
+                name="email"
+                placeholder="you@company.com"
+                required
+              />
+            </div>
 
-      <p><strong>📞 Phone:</strong><br />+91 98765 43210</p>
+            <div style="margin-bottom:16px;">
+              <label class="ia-label" for="ia-phone">Phone Number <span style="font-weight:400;color:rgba(59,44,15,0.6);">(Optional)</span></label>
+              <input
+                id="ia-phone"
+                class="ia-input"
+                type="tel"
+                name="phone"
+                placeholder="+91"
+              />
+            </div>
 
-      <div class="contact-line"></div>
+            <div style="margin-bottom:16px;">
+              <label class="ia-label" for="ia-company">Company / Brand Name</label>
+              <input
+                id="ia-company"
+                class="ia-input"
+                type="text"
+                name="company"
+                placeholder="Brand or company you represent"
+              />
+            </div>
 
-      <p><strong>📧 Email:</strong><br />connect@infraaxis.co</p>
+            <div style="margin-bottom:16px;">
+              <label class="ia-label" for="ia-role">Role / Function</label>
+              <input
+                id="ia-role"
+                class="ia-input"
+                type="text"
+                name="role"
+                placeholder="Expansion, Ops, CXO, Founder..."
+              />
+            </div>
 
-      <div class="contact-line"></div>
+            <div style="margin-bottom:16px;">
+              <label class="ia-label" for="ia-scope">Project Scope</label>
+              <div class="ia-helper">
+                Example: Dark stores in 3 cities, 10–15 locations, Q-commerce rollout.
+              </div>
+              <textarea
+                id="ia-scope"
+                class="ia-textarea"
+                name="project_scope"
+                placeholder="Tell us what you’re planning to build."
+              ></textarea>
+            </div>
 
-      <p><strong>📍 Office:</strong><br />New Delhi, India</p>
+            <div style="margin-bottom:16px;">
+              <label class="ia-label" for="ia-cities">Target Cities & Timeline</label>
+              <div class="ia-helper">
+                Example: Mumbai, Delhi, Bengaluru · Q2–Q3 2025.
+              </div>
+              <textarea
+                id="ia-cities"
+                class="ia-textarea"
+                name="cities_timeline"
+                placeholder="Which cities, and by when?"
+              ></textarea>
+            </div>
+
+            <div style="margin-bottom:20px;">
+              <label class="ia-label" for="ia-details">Additional Details</label>
+              <div class="ia-helper">
+                Anything else we should know about constraints, budgets, or partners.
+              </div>
+              <textarea
+                id="ia-details"
+                class="ia-textarea"
+                name="details"
+                placeholder="Share any context that will help us respond with a clear plan."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="ia-btn-primary">Send Inquiry</button>
+            <p class="ia-form-note">
+              We review every inquiry and typically reply within one business day.
+            </p>
+          </form>
+        </div>
+
+        <!-- RIGHT: CONTACT INFO CARD -->
+        <div>
+          <div class="ia-contact-card">
+            <div class="ia-contact-pill">Prefer to talk?</div>
+            <div class="ia-contact-card-title">Reach our team directly.</div>
+            <p class="ia-contact-card-sub">
+              If you already know your cities and timelines, a short call can move things faster.
+            </p>
+
+            <div class="ia-contact-info-block">
+              <div class="ia-contact-title">Call</div>
+              <div class="ia-contact-main">+91 98765 43210</div>
+              <div class="ia-contact-detail">Mon–Fri · 9 AM – 6 PM IST</div>
+            </div>
+
+            <div class="ia-contact-divider-line"></div>
+
+            <div class="ia-contact-info-block">
+              <div class="ia-contact-title">Email</div>
+              <div class="ia-contact-main">connect@infraaxis.co</div>
+              <div class="ia-contact-detail">We usually respond within 24 hours.</div>
+            </div>
+
+            <div class="ia-contact-divider-line"></div>
+
+            <div class="ia-contact-info-block" style="margin-bottom:0;">
+              <div class="ia-contact-title">Office</div>
+              <div class="ia-contact-main" style="color:#fdf9f0;font-weight:500;">New Delhi, India</div>
+              <div class="ia-contact-detail">Supporting rollouts across 25+ cities.</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer>
-    © 2025 InfraAxis — Building India’s Infrastructure Tomorrow.
+  <footer class="ia-footer">
+    <div class="ia-footer-border"></div>
+    <div class="ia-wrap ia-footer-inner">
+      <div class="ia-footer-grid">
+        <div>
+          <div class="ia-footer-brand">InfraAxis</div>
+          <p class="ia-footer-text">
+            Building India’s fastest-growing brands through infrastructure that actually scales.
+          </p>
+        </div>
+        <div>
+          <div class="ia-footer-title">Services</div>
+          <ul class="ia-footer-list">
+            <li>Real Estate Scouting</li>
+            <li>Operations</li>
+            <li>Dark Stores</li>
+          </ul>
+        </div>
+        <div>
+          <div class="ia-footer-title">Company</div>
+          <ul class="ia-footer-list">
+            <li><a href="#about" class="ia-footer-link">About Us</a></li>
+            <li><a href="#case-studies" class="ia-footer-link">Case Studies</a></li>
+            <li><a href="#team" class="ia-footer-link">Team</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="ia-footer-title">Connect</div>
+          <ul class="ia-footer-list">
+            <li><a href="mailto:connect@infraaxis.co" class="ia-footer-link">connect@infraaxis.co</a></li>
+            <li><a href="tel:+919876543210" class="ia-footer-link">+91 98765 43210</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ia-footer-bottom">
+        <div>© 2024 InfraAxis. Building India’s Infrastructure Tomorrow.</div>
+      </div>
+    </div>
   </footer>
+</div>
 
-</body>
-</html>
+<script>
+  (function () {
+    const nav = document.getElementById("ia-nav");
+    const mobileBtn = document.getElementById("ia-nav-mobile-btn");
+    const mobileMenu = document.getElementById("ia-nav-mobile-menu");
+
+    function handleScroll() {
+      if (!nav) return;
+      if (window.scrollY > 10) {
+        nav.classList.add("ia-nav-scrolled");
+      } else {
+        nav.classList.remove("ia-nav-scrolled");
+      }
+    }
+    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener("click", function () {
+        mobileMenu.classList.toggle("open");
+      });
+    }
+
+    function setupScroll() {
+      const links = document.querySelectorAll(
+        ".ia-page [data-scroll], .ia-page a[href^='#']"
+      );
+      links.forEach(function (el) {
+        el.addEventListener("click", function (e) {
+          const target = el.getAttribute("data-scroll") || el.getAttribute("href");
+          if (!target || !target.startsWith("#")) return;
+          const node = document.querySelector(target);
+          if (!node) return;
+          e.preventDefault();
+          const rect = node.getBoundingClientRect();
+          const offset = rect.top + window.pageYOffset - 90;
+          window.scrollTo({ top: offset, behavior: "smooth" });
+          if (mobileMenu && mobileMenu.classList.contains("open")) {
+            mobileMenu.classList.remove("open");
+          }
+        });
+      });
+    }
+    setupScroll();
+
+    /* GOOGLE ANALYTICS PLACEHOLDER
+       Paste your GA script here if needed, for example:
+       gtag('config', 'G-XXXXXXX');
+    */
+  })();
+</script>
+<!-- END UPDATED INFRAAXIS PAGE -->
